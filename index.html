@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>glsl2tex</title>
+</head>
+<body>
+  <div id="app">
+    <div id="left">
+      <div id="editor"></div>
+      <pre id="error-panel" hidden></pre>
+    </div>
+    <div id="right">
+      <div id="toolbar">
+        <button id="btn-play" title="再生/停止">⏸</button>
+        <button id="btn-rewind" title="巻き戻し">⏮</button>
+        <span id="time-display">0.00s</span>
+        <span class="spacer"></span>
+        <button id="btn-save">保存</button>
+        <button id="btn-load">読込</button>
+        <button id="btn-export" class="primary">書き出し</button>
+      </div>
+      <div id="preview-wrap"><canvas id="preview"></canvas></div>
+      <div id="channels"></div>
+    </div>
+  </div>
+
+  <dialog id="export-dialog">
+    <form method="dialog" id="export-form">
+      <h2>書き出し</h2>
+      <fieldset id="export-mode">
+        <label><input type="radio" name="mode" value="png" checked /> PNG(アルファ付き)</label>
+        <label><input type="radio" name="mode" value="mp4" /> MP4(アルファなし)</label>
+        <label><input type="radio" name="mode" value="zip" /> PNG連番 zip(アルファ付き)</label>
+      </fieldset>
+      <div class="form-grid">
+        <label for="export-width">幅 (px)</label>
+        <input type="number" id="export-width" value="1280" min="1" step="1" />
+        <label for="export-height">高さ (px)</label>
+        <input type="number" id="export-height" value="720" min="1" step="1" />
+        <label for="export-duration" class="video-only">秒数</label>
+        <input type="number" id="export-duration" class="video-only" value="5" min="0.1" step="0.1" />
+        <label for="export-fps" class="video-only">fps</label>
+        <input type="number" id="export-fps" class="video-only" value="30" min="1" max="120" step="1" />
+      </div>
+      <p id="export-note"></p>
+      <div id="export-progress" hidden>
+        <progress id="export-progress-bar" max="1" value="0"></progress>
+        <span id="export-progress-text"></span>
+      </div>
+      <div class="dialog-buttons">
+        <button type="button" id="export-cancel">キャンセル</button>
+        <button type="button" id="export-start" class="primary">書き出す</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

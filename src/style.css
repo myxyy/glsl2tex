@@ -1,0 +1,227 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #16181d;
+  color: #d8dbe2;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(360px, 1fr);
+  height: 100vh;
+}
+
+/* ---- left: editor ---- */
+#left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid #2a2d35;
+}
+
+#editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+#editor .cm-editor { height: 100%; }
+#editor .cm-scroller { overflow: auto; }
+
+#error-panel {
+  margin: 0;
+  padding: 8px 12px;
+  max-height: 30%;
+  overflow: auto;
+  background: #2a1517;
+  color: #ff9a9a;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  border-top: 1px solid #4a2226;
+}
+
+/* ---- right: preview ---- */
+#right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #2a2d35;
+}
+#toolbar .spacer { flex: 1; }
+#time-display {
+  font-family: ui-monospace, monospace;
+  min-width: 64px;
+  color: #9aa1ad;
+}
+
+button {
+  background: #2a2d35;
+  color: #d8dbe2;
+  border: 1px solid #3a3e48;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+button:hover { background: #343845; }
+button:disabled { opacity: 0.4; cursor: default; }
+button.primary { background: #2f5fd0; border-color: #3a6ae0; }
+button.primary:hover { background: #3a6ae0; }
+
+#preview-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  /* checkerboard to visualize alpha */
+  background: repeating-conic-gradient(#3a3d45 0% 25%, #262930 0% 50%) 0 0 / 24px 24px;
+}
+#preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- channels ---- */
+#channels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #2a2d35;
+}
+
+.channel-slot {
+  border: 1px solid #2a2d35;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.channel-slot .slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: #9aa1ad;
+}
+.channel-slot .slot-head button {
+  padding: 0 6px;
+  font-size: 11px;
+}
+.channel-slot .thumb {
+  height: 56px;
+  border-radius: 4px;
+  background: repeating-conic-gradient(#3a3d45 0% 25%, #262930 0% 50%) 0 0 / 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.channel-slot .thumb img,
+.channel-slot .thumb video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.channel-slot .thumb .placeholder { color: #5a606c; font-size: 11px; }
+.channel-slot .slot-name {
+  font-size: 11px;
+  color: #9aa1ad;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.channel-slot .slot-opts {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 11px;
+}
+.channel-slot select {
+  background: #2a2d35;
+  color: #d8dbe2;
+  border: 1px solid #3a3e48;
+  border-radius: 3px;
+  font-size: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+/* ---- export dialog ---- */
+dialog {
+  background: #1d2027;
+  color: #d8dbe2;
+  border: 1px solid #3a3e48;
+  border-radius: 8px;
+  padding: 18px 22px;
+  min-width: 340px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { margin: 0 0 12px; font-size: 15px; }
+
+#export-mode {
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.form-grid input {
+  background: #2a2d35;
+  color: #d8dbe2;
+  border: 1px solid #3a3e48;
+  border-radius: 4px;
+  padding: 4px 8px;
+  width: 100%;
+}
+
+#export-note {
+  min-height: 1.2em;
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #d9b45a;
+}
+
+#export-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#export-progress progress { flex: 1; }
+#export-progress-text {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  color: #9aa1ad;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
